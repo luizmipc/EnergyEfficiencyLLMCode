@@ -77,14 +77,6 @@ This populates `Analysis/data/code/<source>/<Problem>/<language>/emissions.csv` 
 
 Open `Analysis/LLM_Refactoring_Energy_Analysis.ipynb` to reproduce the statistical comparisons and plots for the General RQ, RQ1, and RQ2.
 
----
-
-## Key findings (current run)
-
-Pooling across all 46 measured `(problem, language)` cells (17 problems x 3 languages, minus 5 pre-existing `human`/Java compile failures), Claude Code's refactor produced a statistically significant reduction in both **energy** (median -4.02%, Wilcoxon p=0.0138) and **duration** (median -2.07%, p=0.0003) relative to the human baseline. The effect is uneven across languages (C++'s duration gain is the only one to survive multiple-comparison correction on its own) and no algorithmic category clears correction at this sample size. See the notebook's Synthesis section for the full breakdown, and `Claude_Experiment_Procedure.md` for data-quality caveats (pre-existing bugs preserved by design, small `CODECARBON_RUNS=2` sample).
-
----
-
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
