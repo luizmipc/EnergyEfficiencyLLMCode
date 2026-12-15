@@ -10,9 +10,9 @@ This fork (`replication-study` branch) runs a **replication**: Claude Code is as
 
 ### **Top-level files**
 
-- **`AI-Powered_But_Power-Hungry_Energy_Efficiency_of_LLM-Generated_Code-4.pdf`**: The paper behind the original study.
 - **`PROMPT.md`**: The exact prompts used to ask Claude Code and Codex to refactor the human-written solutions, and how each one's own usage metrics (tokens, tool calls, turns, wall-clock time) are derived from its session transcript.
 - **`Claude_Experiment_Procedure.md`**: A transparency log of what was actually done to produce `Results/code/claude/`, including a token-counting mistake that was found and corrected, the validation tooling built, and pre-existing bugs found in the human-written baseline.
+- - **`Codex_Experiment_Procedure.md`**: A transparency log of what was actually done to produce `Results/code/codex/`, including a token-counting mistake that was found and corrected, the validation tooling built, and pre-existing bugs found in the human-written baseline.
 - **`requirements.txt`**: Python dependencies (notably `codecarbon`, `pandas`, `scipy`, `seaborn`) for running the scripts and notebook below.
 
 ### **Folders**
@@ -45,9 +45,6 @@ This fork (`replication-study` branch) runs a **replication**: Claude Code is as
   - **RQ1**: How does the energy efficiency of LLM-refactored code vary across languages (Python, C++, Java)?
   - **RQ2**: What is the impact of data structure/algorithmic technique choice on the energy efficiency of refactored code?
   - **RQ3**: Is the energy efficiency of code refactored by different LLMs (Claude Code, Codex) significantly different? (no data yet — see above)
-
-  Uses a two-level non-parametric design (Mann-Whitney U per problem, Wilcoxon signed-rank pooling `delta_percent` across problems per language/category, Cliff's delta effect size, Holm-Bonferroni correction) — see the notebook's methodology section for the full rationale and current caveats (`CODECARBON_RUNS=2` in this run, so only pooled/Level-2 comparisons have real statistical power).
-
 ---
 
 ## Usage
@@ -75,7 +72,7 @@ This populates `Analysis/data/code/<source>/<Problem>/<language>/emissions.csv` 
 
 ### 4. Analyze
 
-Open `Analysis/LLM_Refactoring_Energy_Analysis.ipynb` to reproduce the statistical comparisons and plots for the General RQ, RQ1, and RQ2.
+Open `Analysis/LLM_Refactoring_Energy_Analysis.ipynb` to reproduce the statistical comparisons and plots for the General RQ, RQ1, RQ2, and R3.
 
 ## License
 
